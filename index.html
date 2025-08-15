@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmExplore Group 37</title>
+    <meta name="description" content="Connecting farmers to clients and providing farming tips">
+    <meta name="theme-color" content="#2d5016">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Updated favicon and icon links to use new custom icons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <!-- Updated logo to use new custom logo -->
+                <img src="logo.png" alt="FarmExplore Logo">
+                <span>FarmExplore Group 37</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <a href="#tips" class="nav-link">Farm Tips</a>
+                <a href="#dashboard" class="nav-link" id="dashboardLink" style="display: none;">Dashboard</a>
+                <a href="#checkout" class="nav-link" id="checkoutLink" style="display: none;">Checkout</a>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to FarmExplore Group 37</h1>
+                    <p>Connecting farmers with clients and providing expert farming guidance</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="showSection('marketplace')">
+                            Explore Marketplace
+                        </button>
+                        <button class="btn btn-outline btn-large" onclick="showSection('tips')">
+                            Get Farm Tips
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="/placeholder.svg?height=400&width=600" alt="Farmers working">
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace" class="section">
+            <div class="container">
+                <h2>Farmer-Client Marketplace</h2>
+                <div class="marketplace-filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="grains">Grains</option>
+                        <option value="livestock">Livestock</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="herbs">Herbs & Spices</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="Search products, farmers...">
+                    <input type="text" id="locationFilter" placeholder="Filter by location...">
+                    <div class="price-range">
+                        <input type="number" id="minPrice" placeholder="Min price" step="0.01">
+                        <input type="number" id="maxPrice" placeholder="Max price" step="0.01">
+                    </div>
+                    <button class="btn btn-primary" onclick="filterProducts()">Search</button>
+                    <button class="btn btn-outline" onclick="app.clearFilters()">Clear Filters</button>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Farm Tips Section -->
+        <section id="tips" class="section">
+            <div class="container">
+                <h2>Farm Tips & Weather</h2>
+                <div class="tips-container">
+                    <div class="weather-sidebar">
+                        <div class="weather-widget" id="weatherWidget">
+                            <h3>Current Weather</h3>
+                            <div id="weatherData">Loading weather data...</div>
+                        </div>
+                        
+                        <!-- Added agriculture news section -->
+                        <div class="news-widget" id="newsWidget">
+                            <div id="agricultureNews">Loading agriculture news...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-main">
+                        <div class="tips-grid" id="tipsGrid">
+                            <!-- Tips will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2>My Dashboard</h2>
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showTab('my-products')">My Products</button>
+                    <button class="tab-btn" onclick="showTab('my-orders')">My Orders</button>
+                    <button class="tab-btn" onclick="showTab('add-product')">Add Product</button>
+                    <!-- Added new dashboard tabs -->
+                    <button class="tab-btn" onclick="showTab('my-messages')">Messages</button>
+                    <button class="tab-btn" onclick="showTab('my-profile')">Profile</button>
+                </div>
+                
+                <div id="my-products" class="tab-content active">
+                    <div class="products-list" id="userProducts">
+                        <!-- User products will be loaded here -->
+                    </div>
+                </div>
+                
+                <div id="my-orders" class="tab-content">
+                    <div class="orders-list" id="userOrders">
+                        <!-- User orders will be loaded here -->
+                    </div>
+                </div>
+                
+                <div id="add-product" class="tab-content">
+                    <form id="addProductForm" class="product-form">
+                        <h3>Add New Product</h3>
+                        <input type="text" id="productName" placeholder="Product Name" required>
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="grains">Grains</option>
+                            <option value="livestock">Livestock</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="herbs">Herbs & Spices</option>
+                        </select>
+                        <textarea id="productDescription" placeholder="Product Description" required></textarea>
+                        <input type="number" id="productPrice" placeholder="Price per unit" step="0.01" required>
+                        <input type="text" id="productUnit" placeholder="Unit (kg, lbs, dozen, etc.)" required>
+                        <input type="number" id="productQuantity" placeholder="Available Quantity" required>
+                        <input type="text" id="productLocation" placeholder="Farm Location (City, State)" required>
+                        <input type="text" id="productContact" placeholder="Contact Information (email/phone)">
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                </div>
+
+                <!-- Added new dashboard sections -->
+                <div id="my-messages" class="tab-content">
+                    <div class="messages-container" id="userMessages">
+                        <!-- User messages will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="my-profile" class="tab-content">
+                    <form id="profileForm" class="profile-form">
+                        <h3>My Profile</h3>
+                        <textarea id="profileBio" placeholder="Tell us about yourself and your farming experience"></textarea>
+                        <input type="text" id="profileFarmName" placeholder="Farm Name">
+                        <select id="profileFarmType">
+                            <option value="">Select Farm Type</option>
+                            <option value="organic">Organic Farm</option>
+                            <option value="conventional">Conventional Farm</option>
+                            <option value="mixed">Mixed Farming</option>
+                            <option value="livestock">Livestock Farm</option>
+                            <option value="dairy">Dairy Farm</option>
+                            <option value="specialty">Specialty Crops</option>
+                        </select>
+                        <input type="text" id="profileLocation" placeholder="Farm Location">
+                        <select id="profileExperience">
+                            <option value="">Years of Experience</option>
+                            <option value="1-2">1-2 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="6-10">6-10 years</option>
+                            <option value="11-20">11-20 years</option>
+                            <option value="20+">20+ years</option>
+                        </select>
+                        <input type="text" id="profileSpecialties" placeholder="Specialties (comma separated)">
+                        <input type="url" id="profileWebsite" placeholder="Website URL">
+                        <input type="tel" id="profilePhone" placeholder="Phone Number">
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section id="checkout" class="section">
+            <div class="container">
+                <h2>Checkout</h2>
+                <div class="checkout-container">
+                    <div class="checkout-summary">
+                        <h3>Order Summary</h3>
+                        <div id="checkoutItems"></div>
+                        <div class="checkout-total">
+                            <h4>Total: $<span id="checkoutTotal">0.00</span></h4>
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-form">
+                        <form id="checkoutForm">
+                            <h3>Delivery Information</h3>
+                            <input type="text" id="deliveryName" placeholder="Full Name" required>
+                            <input type="email" id="deliveryEmail" placeholder="Email" required>
+                            <input type="tel" id="deliveryPhone" placeholder="Phone Number" required>
+                            <textarea id="deliveryAddress" placeholder="Delivery Address" required></textarea>
+                            <input type="text" id="deliveryCity" placeholder="City" required>
+                            <input type="text" id="deliveryState" placeholder="State" required>
+                            <input type="text" id="deliveryZip" placeholder="ZIP Code" required>
+                            
+                            <h3>Payment Method</h3>
+                            <select id="paymentMethod" required>
+                                <option value="">Select Payment Method</option>
+                                <option value="cash">Cash on Delivery</option>
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="bank">Bank Transfer</option>
+                            </select>
+                            
+                            <div id="cardDetails" style="display: none;">
+                                <input type="text" id="cardNumber" placeholder="Card Number">
+                                <input type="text" id="cardExpiry" placeholder="MM/YY">
+                                <input type="text" id="cardCVV" placeholder="CVV">
+                                <input type="text" id="cardName" placeholder="Name on Card">
+                            </div>
+                            
+                            <textarea id="orderNotes" placeholder="Special instructions or notes (optional)"></textarea>
+                            
+                            <div class="checkout-buttons">
+                                <button type="button" class="btn btn-outline" onclick="showSection('marketplace')">Back to Marketplace</button>
+                                <button type="submit" class="btn btn-primary">Complete Order</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Confirmation Section -->
+        <section id="order-complete" class="section">
+            <div class="container">
+                <div class="order-complete-content">
+                    <div class="success-icon">✓</div>
+                    <h2>Order Complete!</h2>
+                    <p>Thank you for your order. Your order has been successfully placed.</p>
+                    <div id="orderConfirmationDetails"></div>
+                    <div class="order-complete-buttons">
+                        <button class="btn btn-primary" onclick="showSection('dashboard'); showTab('my-orders')">View My Orders</button>
+                        <button class="btn btn-outline" onclick="showSection('marketplace')">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="closeModal('loginModal'); showRegisterModal();">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <input type="text" id="registerName" placeholder="Full Name" required>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
+                <select id="userType" required>
+                    <option value="">Select User Type</option>
+                    <option value="farmer">Farmer</option>
+                    <option value="client">Client</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="closeModal('registerModal'); showLoginModal();">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
